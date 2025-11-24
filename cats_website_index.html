@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Галерея котиків</title>
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --accent:#ff6b6b;
+      --shadow: 0 6px 18px rgba(20,20,30,0.08);
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,var(--bg),#eef2f7);
+      color:#222; -webkit-font-smoothing:antialiased;
+    }
+
+    header{
+      padding:28px 20px; text-align:center;
+    }
+    h1{margin:0 0 6px; font-size:clamp(20px,3vw,32px)}
+    p.lead{margin:0; opacity:0.75}
+
+    .container{max-width:1100px;margin:26px auto;padding:0 18px}
+
+    /* gallery grid */
+    .grid{
+      display:grid; gap:16px;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+    .card{
+      background:var(--card); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow);
+      position:relative; cursor:zoom-in; display:block; text-decoration:none; color:inherit;
+    }
+    .card img{display:block; width:100%; height:200px; object-fit:cover; vertical-align:middle}
+    .caption{
+      padding:10px 12px; font-size:14px; display:flex; align-items:center; justify-content:space-between;
+    }
+    .badge{background:linear-gradient(90deg,var(--accent),#ff9a9a); color:white; padding:6px 10px; border-radius:999px; font-weight:600; font-size:13px}
+
+    /* modal / lightbox */
+    .lightbox{
+      position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.6); z-index:1200; padding:20px;
+    }
+    .lightbox.open{display:flex}
+    .lightbox .inner{max-width:1100px; width:100%; max-height:90vh; background:transparent}
+    .lightbox img{width:100%; height:auto; display:block; border-radius:10px}
+    .close-btn{position:absolute; top:18px; right:18px; background:rgba(255,255,255,0.9); border-radius:999px; padding:8px 10px; cursor:pointer; font-weight:700}
+
+    /* responsive caption overlay on hover */
+    .overlay{
+      position:absolute; left:0; right:0; bottom:0; padding:12px; display:flex; justify-content:space-between; align-items:center; gap:8px;
+      background:linear-gradient(180deg, transparent, rgba(0,0,0,0.45)); color:white; transform:translateY(50%); transition:transform .22s ease;
+    }
+    .card:hover .overlay{transform:translateY(0)}
+
+    footer{max-width:1100px;margin:40px auto 80px;padding:0 18px;text-align:center; color:#6c6f78}
+
+    /* small touches */
+    @media (max-width:480px){ .caption{font-size:13px} .badge{padding:6px 8px; font-size:12px} }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Галерея котиків 🐱</h1>
+    <p class="lead">Натисни на будь-яке фото, щоб збільшити його.</p>
+  </header>
+
+  <main class="container">
+    <div class="grid" id="gallery">
+      <!-- Картки з котиками. Джерело: placekitten.com - простий приклад для демо -->
+      <a class="card" href="#" data-full="https://placekitten.com/1200/800" aria-label="Котик 1">
+        <img loading="lazy" src="img/Image20251110154524.png" alt="Котик 1">
+        <div class="overlay">
+          <div class="caption">Котик 1</div>
+          <div class="badge">Мур!</div>
+        </div>
+      </a>
+
+      <a class="card" href="#" data-full="https://placekitten.com/1000/900" aria-label="Котик 2">
+        <img loading="lazy" src="img/Image20251110154529.png" alt="Котик 2">
+        <div class="overlay">
+          <div class="caption">Котик 2</div>
+          <div class="badge">Мяу</div>
+        </div>
+      </a>
+
+      <a class="card" href="#" data-full="https://placekitten.com/1100/700" aria-label="Котик 3">
+        <img loading="lazy" src="img/Image20251110154622.png" alt="Котик 3">
+        <div class="overlay">
+          <div class="caption">Котик 3</div>
+          <div class="badge">Пухнастий</div>
+        </div>
+      </a>
+
+      <a class="card" href="#" data-full="https://placekitten.com/900/1200" aria-label="Котик 4">
+        <img loading="lazy" src="img/Image20251110154550.png" alt="Котик 4">
+        <div class="overlay">
+          <div class="caption">Котик 4</div>
+          <div class="badge">Соня</div>
+        </div>
+      </a>
+
+      <a class="card" href="#" data-full="https://placekitten.com/1280/720" aria-label="Котик 5">
+        <img loading="lazy" src="img/Image20251110154555.png" alt="Котик 5">
+        <div class="overlay">
+          <div class="caption">Котик 5</div>
+          <div class="badge">Джерело: demo</div>
+        </div>
+      </a>
+
+      <a class="card" href="#" data-full="https://placekitten.com/1000/600" aria-label="Котик 6">
+        <img loading="lazy" src="img/Image20251110154601.png" alt="Котик 6">
+        <div class="overlay">
+          <div class="caption">Котик 6</div>
+          <div class="badge">Грайливий</div>
+        </div>
+      </a>
+
+      <a class="card" href="#" data-full="https://placekitten.com/1080/1080" aria-label="Котик 7">
+        <img loading="lazy" src="img/Image20251110154606.png" alt="Котик 7">
+        <div class="overlay">
+          <div class="caption">Котик 7</div>
+          <div class="badge">Рижик</div>
+        </div>
+      </a>
+
+      <a class="card" href="#" data-full="https://placekitten.com/1200/900" aria-label="Котик 8">
+        <img loading="lazy" src="img/у.png" alt="Котик 8">
+        <div class="overlay">
+          <div class="caption">Котик 8</div>
+          <div class="badge">Вухастик</div>
+        </div>
+      </a>
+
+    </div>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-hidden="true">
+    <button class="close-btn" id="closeBtn" aria-label="Закрити">✕</button>
+    <div class="inner">
+      <img id="lightboxImg" alt="Збільшений котик">
+    </div>
+  </div>
+
+  <footer>
+    <small>Ці картинки підвантажуються з <strong>placekitten.com</strong> — їх можна замінити на власні URL.</small>
+  </footer>
+
+  <script>
+    // Легкий lightbox
+    const gallery = document.getElementById('gallery');
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('closeBtn');
+
+    gallery.addEventListener('click', (e)=>{
+      const card = e.target.closest('.card');
+      if(!card) return;
+      e.preventDefault();
+      const src = card.dataset.full || card.querySelector('img').src;
+      lbImg.src = src;
+      lb.classList.add('open');
+      lb.setAttribute('aria-hidden', 'false');
+    });
+
+    function closeLB(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); lbImg.src = ''; }
+    closeBtn.addEventListener('click', closeLB);
+    lb.addEventListener('click', (e)=>{ if(e.target === lb) closeLB(); });
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeLB(); });
+  </script>
+</body>
+</html>
